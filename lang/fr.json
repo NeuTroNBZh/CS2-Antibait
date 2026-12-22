@@ -5,9 +5,14 @@
   "antibait.glow.off": "Glow permanent désactivé pour {0}.",
   "antibait.glow.target.on": "{0} a activé votre glow permanent.",
   "antibait.glow.target.off": "{0} a désactivé votre glow permanent.",
-  "antibait.last.on": "Glow dernier vivant : ACTIVÉ.",
-  "antibait.last.off": "Glow dernier vivant : DÉSACTIVÉ.",
+  "antibait.last.on": "Suivi dernier CT vivant activé pour {0}.",
+  "antibait.last.off": "Suivi dernier CT vivant désactivé pour {0}.",
   "antibait.usage.glow": "Usage : !antibait_glow <nom>",
   "antibait.notfound": "Joueur introuvable : '{0}'.",
-  "antibait.ambiguous": "Plusieurs correspondances : {0}. Soyez plus précis."
+  "antibait.ambiguous": "Plusieurs correspondances : {0}. Soyez plus précis.",
+  "antibait.last.target.on": "{0} a activé votre suivi dernier CT vivant.",
+  "antibait.last.target.off": "{0} a désactivé votre suivi dernier CT vivant.",
+  "antibait.usage.last": "Usage : !antibait_last <nom>",
+  "antibait.menu.glow": "Glow permanent sur un joueur",
+  "antibait.menu.last": "Suivi dernier CT vivant"
 }

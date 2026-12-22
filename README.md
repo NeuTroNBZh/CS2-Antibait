@@ -84,7 +84,7 @@ The config file is generated automatically with the following defaults:
 |---|---|---|
 | `AdminPermission` | CSS permission flag required to use commands | `@css/cheats` |
 | `PermanentGlow_R/G/B` | Color of the permanent glow (RGB) | Red `255, 50, 50` |
-| `LastAlive_T_R/G/B` | Glow color for the watched last alive Terrorist | Orange `255, 130, 0` |
+| `LastAlive_T_R/G/B` | Glow color for the watched last alive CT (the key keeps its original name) | Orange `255, 130, 0` |
 
 ---
 

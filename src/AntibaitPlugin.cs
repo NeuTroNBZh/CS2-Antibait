@@ -21,7 +21,7 @@ public class AntibaitConfig : BasePluginConfig
     [JsonPropertyName("PermanentGlow_G")] public byte PermanentG  { get; set; } = 50;
     [JsonPropertyName("PermanentGlow_B")] public byte PermanentB  { get; set; } = 50;
 
-    // Couleur du glow "dernier T vivant"
+    // Couleur du glow "dernier CT vivant" (les clés gardent leur nom d'origine : configs existantes)
     [JsonPropertyName("LastAlive_T_R")]   public byte LastAliveT_R  { get; set; } = 255;
     [JsonPropertyName("LastAlive_T_G")]   public byte LastAliveT_G  { get; set; } = 130;
     [JsonPropertyName("LastAlive_T_B")]   public byte LastAliveT_B  { get; set; } = 0;
@@ -34,11 +34,13 @@ public class AntibaitConfig : BasePluginConfig
 public class AntibaitPlugin : BasePlugin, IPluginConfig<AntibaitConfig>
 {
     public override string ModuleName        => "Antibait";
-    public override string ModuleVersion     => "1.2.0";
+    public override string ModuleVersion     => typeof(AntibaitPlugin).Assembly.GetName().Version?.ToString(3) ?? "unknown";
     public override string ModuleAuthor      => "NeuTroNBZh";
     public override string ModuleDescription => "Glow highlight (wallhack) pour joueurs ciblés — visible à travers murs et smokes.";
 
     public AntibaitConfig Config { get; set; } = new();
+
+    private object? _simpleAdmin;
 
     public void OnConfigParsed(AntibaitConfig config)
     {
@@ -61,7 +63,7 @@ public class AntibaitPlugin : BasePlugin, IPluginConfig<AntibaitConfig>
             CommandGlow.OnCommand);
 
         AddCommand("css_antibait_last",
-            "Toggle glow automatique pour le dernier vivant de chaque équipe.",
+            "Toggle du suivi \"dernier CT vivant\" sur un joueur.",
             CommandGlowLast.OnCommand);
 
         GlowModule.Setup();
@@ -73,6 +75,7 @@ public class AntibaitPlugin : BasePlugin, IPluginConfig<AntibaitConfig>
 
     public override void Unload(bool hotReload)
     {
+        UnregisterSimpleAdminMenu();
         GlowModule.Cleanup();
     }
 
@@ -133,9 +136,23 @@ public class AntibaitPlugin : BasePlugin, IPluginConfig<AntibaitConfig>
         }
     }
 
+    // Sans cela, le menu garde des délégués vers l'ancienne instance du plugin après un hot reload.
+    private void UnregisterSimpleAdminMenu()
+    {
+        if (_simpleAdmin is null) return;
+        dynamic dapi = _simpleAdmin;
+        foreach (var id in new[] { "antibait_glow", "antibait_last" })
+        {
+            try { dapi.UnregisterMenu("antibait", id); }
+            catch (Exception ex) { Logger.LogWarning(ex, "[Antibait] Menu SimpleAdmin {Menu} non retiré.", id); }
+        }
+        _simpleAdmin = null;
+    }
+
     private void RegisterSimpleAdminMenu(object api)
     {
         dynamic dapi = api;
+        _simpleAdmin = api;
 
         dapi.RegisterMenuCategory("antibait", "Antibait", Config.AdminPermission);
 
@@ -151,12 +168,12 @@ public class AntibaitPlugin : BasePlugin, IPluginConfig<AntibaitConfig>
                 try { dapi.LogCommand(adminSel, $"css_antibait_glow {target.PlayerName}"); } catch { }
             });
 
-            return dapi.CreateMenuWithPlayers("Glow permanent", "antibait", admin, filter, onSelect);
+            return dapi.CreateMenuWithPlayers(Util.Text(admin, "antibait.menu.glow"), "antibait", admin, filter, onSelect);
         };
-        dapi.RegisterMenu("antibait", "antibait_glow", "Glow permanent sur joueur",
+        dapi.RegisterMenu("antibait", "antibait_glow", Localizer["antibait.menu.glow"].Value,
                           glowFactory, Config.AdminPermission, "css_antibait_glow");
 
-        // Entrée 2 : surveiller un joueur pour le glow "dernier T vivant"
+        // Entrée 2 : surveiller un joueur pour le glow "dernier CT vivant"
         Func<CCSPlayerController, object> lastFactory = (admin) =>
         {
             var filter = new Func<CCSPlayerController, bool>(p =>
@@ -168,9 +185,9 @@ public class AntibaitPlugin : BasePlugin, IPluginConfig<AntibaitConfig>
                 try { dapi.LogCommand(adminSel, $"css_antibait_last {target.PlayerName}"); } catch { }
             });
 
-            return dapi.CreateMenuWithPlayers("Suivi dernier T vivant", "antibait", admin, filter, onSelect);
+            return dapi.CreateMenuWithPlayers(Util.Text(admin, "antibait.menu.last"), "antibait", admin, filter, onSelect);
         };
-        dapi.RegisterMenu("antibait", "antibait_last", "Suivi dernier T vivant (toggle)",
+        dapi.RegisterMenu("antibait", "antibait_last", Localizer["antibait.menu.last"].Value,
                           lastFactory, Config.AdminPermission, "css_antibait_last");
     }
 }

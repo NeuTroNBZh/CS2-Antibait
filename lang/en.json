@@ -5,9 +5,14 @@
   "antibait.glow.off": "Permanent glow disabled for {0}.",
   "antibait.glow.target.on": "{0} has enabled your permanent glow.",
   "antibait.glow.target.off": "{0} has disabled your permanent glow.",
-  "antibait.last.on": "Last-alive glow: ENABLED.",
-  "antibait.last.off": "Last-alive glow: DISABLED.",
+  "antibait.last.on": "Last-CT-alive watch enabled for {0}.",
+  "antibait.last.off": "Last-CT-alive watch disabled for {0}.",
   "antibait.usage.glow": "Usage: !antibait_glow <name>",
   "antibait.notfound": "Player not found: '{0}'.",
-  "antibait.ambiguous": "Multiple matches: {0}. Be more specific."
+  "antibait.ambiguous": "Multiple matches: {0}. Be more specific.",
+  "antibait.last.target.on": "{0} has enabled your last-CT-alive watch.",
+  "antibait.last.target.off": "{0} has disabled your last-CT-alive watch.",
+  "antibait.usage.last": "Usage: !antibait_last <name>",
+  "antibait.menu.glow": "Permanent glow on a player",
+  "antibait.menu.last": "Last CT alive watch"
 }

@@ -14,13 +14,13 @@ public static class CommandGlow
         string query = command.ArgString.Trim();
         if (string.IsNullOrWhiteSpace(query))
         {
-            Util.PrintToChat(caller, "Usage : !antibait_glow <nom>");
+            Util.PrintToChat(caller, "antibait.usage.glow");
             return;
         }
 
-        if (!Util.TryResolveSinglePlayer(query, out var target, out var error))
+        if (!Util.TryResolveSinglePlayer(query, out var target, out var error, out var detail))
         {
-            Util.PrintToChat(caller, error);
+            Util.PrintToChat(caller, error, detail);
             return;
         }
 
@@ -33,19 +33,19 @@ public static class CommandGlow
 
         if (Globals.PermanentGlowPlayers.Remove(target.SteamID))
         {
-            // Retirer le glow sauf si ce joueur est encore surbrillancé comme dernier T vivant
+            // Retirer le glow sauf si ce joueur est encore surbrillancé comme dernier CT vivant
             if (Globals.LastAliveHighlighted != target.SteamID)
                 GlowModule.RemoveGlow(target);
 
-            Util.PrintToChat(admin, $"Glow permanent désactivé pour {target.PlayerName}.");
-            Util.PrintToChat(target, $"{adminName} a désactivé votre glow permanent.");
+            Util.PrintToChat(admin, "antibait.glow.off", target.PlayerName);
+            Util.PrintToChat(target, "antibait.glow.target.off", adminName);
         }
         else
         {
             Globals.PermanentGlowPlayers.Add(target.SteamID);
             GlowModule.ScheduleGlow(target);
-            Util.PrintToChat(admin, $"Glow permanent activé pour {target.PlayerName}.");
-            Util.PrintToChat(target, $"{adminName} a activé votre glow permanent.");
+            Util.PrintToChat(admin, "antibait.glow.on", target.PlayerName);
+            Util.PrintToChat(target, "antibait.glow.target.on", adminName);
         }
     }
 
@@ -54,7 +54,7 @@ public static class CommandGlow
         if (caller == null) return true;
         if (!AdminManager.PlayerHasPermissions(caller, Globals.Config.AdminPermission))
         {
-            Util.PrintToChat(caller, "Permission refusée.");
+            Util.PrintToChat(caller, "antibait.noperm");
             return false;
         }
         return true;

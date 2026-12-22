@@ -124,9 +124,9 @@ public static class GlowModule
         return HookResult.Continue;
     }
 
-    // ── Logique dernier T vivant ─────────────────────────────────────────────
+    // ── Logique dernier CT vivant ─────────────────────────────────────────────
 
-    // Vérifie si un joueur de LastAliveWatched est l'unique T encore en vie.
+    // Vérifie si un joueur de LastAliveWatched est l'unique CT encore en vie.
     // Si oui, il est surbrillancé. Si non, le surbrillancé actuel est retiré.
     public static void CheckLastAlive()
     {
@@ -136,20 +136,20 @@ public static class GlowModule
             return;
         }
 
-        var aliveT = Util.GetValidPlayers()
+        var aliveCt = Util.GetValidPlayers()
             .Where(p => !p.IsBot && p.Team == CsTeam.CounterTerrorist && p.PawnIsAlive)
             .ToList();
 
-        // Pas exactement 1 T vivant → pas de surbrillance
-        if (aliveT.Count != 1)
+        // Pas exactement 1 CT vivant → pas de surbrillance
+        if (aliveCt.Count != 1)
         {
             ClearLastAliveHighlight();
             return;
         }
 
-        var last = aliveT[0];
+        var last = aliveCt[0];
 
-        // Le dernier T vivant n'est pas dans la liste de surveillance
+        // Le dernier CT vivant n'est pas dans la liste de surveillance
         if (!Globals.LastAliveWatched.Contains(last.SteamID))
         {
             ClearLastAliveHighlight();
