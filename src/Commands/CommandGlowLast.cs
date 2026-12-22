@@ -14,13 +14,13 @@ public static class CommandGlowLast
         string query = command.ArgString.Trim();
         if (string.IsNullOrWhiteSpace(query))
         {
-            Util.PrintToChat(caller, "Usage : !antibait_last <nom>");
+            Util.PrintToChat(caller, "antibait.usage.last");
             return;
         }
 
-        if (!Util.TryResolveSinglePlayer(query, out var target, out var error))
+        if (!Util.TryResolveSinglePlayer(query, out var target, out var error, out var detail))
         {
-            Util.PrintToChat(caller, error);
+            Util.PrintToChat(caller, error, detail);
             return;
         }
 
@@ -33,7 +33,7 @@ public static class CommandGlowLast
 
         if (Globals.LastAliveWatched.Remove(target.SteamID))
         {
-            // Si ce joueur était actuellement en surbrillance "dernier T", on retire le glow
+            // Si ce joueur était actuellement en surbrillance "dernier CT", on retire le glow
             if (Globals.LastAliveHighlighted == target.SteamID)
             {
                 Globals.LastAliveHighlighted = 0;
@@ -41,16 +41,16 @@ public static class CommandGlowLast
                     GlowModule.RemoveGlow(target);
             }
 
-            Util.PrintToChat(admin,   $"Suivi dernier T désactivé pour {target.PlayerName}.");
-            Util.PrintToChat(target,  $"{adminName} a désactivé votre suivi dernier T.");
+            Util.PrintToChat(admin,   "antibait.last.off", target.PlayerName);
+            Util.PrintToChat(target,  "antibait.last.target.off", adminName);
         }
         else
         {
             Globals.LastAliveWatched.Add(target.SteamID);
-            Util.PrintToChat(admin,   $"Suivi dernier T activé pour {target.PlayerName}.");
-            Util.PrintToChat(target,  $"{adminName} a activé votre suivi dernier T.");
+            Util.PrintToChat(admin,   "antibait.last.on", target.PlayerName);
+            Util.PrintToChat(target,  "antibait.last.target.on", adminName);
 
-            // Appliquer immédiatement si ce joueur est déjà le seul T vivant
+            // Appliquer immédiatement si ce joueur est déjà le seul CT vivant
             GlowModule.CheckLastAlive();
         }
     }
@@ -60,7 +60,7 @@ public static class CommandGlowLast
         if (caller == null) return true;
         if (!AdminManager.PlayerHasPermissions(caller, Globals.Config.AdminPermission))
         {
-            Util.PrintToChat(caller, "Permission refusée.");
+            Util.PrintToChat(caller, "antibait.noperm");
             return false;
         }
         return true;

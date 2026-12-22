@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
+using CounterStrikeSharp.API.Core.Translations;
 using CounterStrikeSharp.API.Modules.Utils;
 
 namespace Antibait;
@@ -46,19 +47,22 @@ public static class Util
         string query,
         [NotNullWhen(true)] out CCSPlayerController? player,
         out string error,
+        out string detail,
         bool includeBots = false)
     {
         player = null;
         error  = string.Empty;
+        detail = string.Empty;
 
         var matches = FindPlayerMatches(query, includeBots);
 
-        if (matches.Count == 0)  { error = $"Joueur introuvable : '{query}'."; return false; }
+        if (matches.Count == 0)  { error = "antibait.notfound"; detail = query; return false; }
         if (matches.Count  > 1)
         {
             string names = string.Join(", ", matches.Take(5).Select(p => p.PlayerName));
             if (matches.Count > 5) names += ", …";
-            error = $"Plusieurs correspondances : {names}. Soyez plus précis.";
+            error = "antibait.ambiguous";
+            detail = names;
             return false;
         }
 
@@ -66,17 +70,18 @@ public static class Util
         return true;
     }
 
-    public static void PrintToChat(CCSPlayerController? player, string message)
+    // Texte de lang/ dans la langue du joueur (langue du serveur pour la console).
+    public static string Text(CCSPlayerController? player, string key, params object[] args)
+        => player == null
+            ? Globals.Plugin.Localizer[key, args]
+            : Globals.Plugin.Localizer.ForPlayer(player, key, args);
+
+    public static void PrintToChat(CCSPlayerController? player, string key, params object[] args)
     {
+        string message = Text(player, key, args);
         if (player == null)
             Server.PrintToConsole(message);
         else
-            player.PrintToChat($" {ChatColors.Green}[Antibait]{ChatColors.White} {message}");
-    }
-
-    public static void BroadcastToChat(string message)
-    {
-        foreach (var p in GetValidPlayers())
-            PrintToChat(p, message);
+            player.PrintToChat($" {ChatColors.Green}{Text(player, "Prefix")}{ChatColors.White} {message}");
     }
 }

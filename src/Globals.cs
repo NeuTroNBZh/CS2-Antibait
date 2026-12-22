@@ -23,10 +23,10 @@ public static class Globals
     // SteamID64 des joueurs avec glow permanent (persiste entre les rounds)
     public static HashSet<ulong> PermanentGlowPlayers { get; } = new();
 
-    // SteamID64 des joueurs surveillés pour le "dernier T vivant" (persiste entre les rounds)
+    // SteamID64 des joueurs surveillés pour le "dernier CT vivant" (persiste entre les rounds)
     public static HashSet<ulong> LastAliveWatched { get; } = new();
 
-    // SteamID du joueur actuellement surbrillancé comme dernier T vivant (0 = aucun, reset chaque round)
+    // SteamID du joueur actuellement surbrillancé comme dernier CT vivant (0 = aucun, reset chaque round)
     public static ulong LastAliveHighlighted { get; set; } = 0;
 
     // Entités CDynamicProp actives (glow) par joueur — recréées à chaque round
