@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![CounterStrikeSharp](https://img.shields.io/badge/CounterStrikeSharp-1.0.364-blue)](https://github.com/roflmuffin/CounterStrikeSharp)
 [![.NET](https://img.shields.io/badge/.NET-8.0-purple)](https://dotnet.microsoft.com)
-[![Version](https://img.shields.io/badge/version-1.2.0-green)](https://github.com/NeuTroNBZh/Antibait/releases)
+[![Version](https://img.shields.io/badge/version-1.2.1-green)](https://github.com/NeuTroNBZh/Antibait/releases)
 
 ---
 
